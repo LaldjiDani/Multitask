@@ -4,7 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-import multitask2.model.Game;
+import multitask2.model.games.Game;
 import multitask2.view.games.GameView;
 
 /**

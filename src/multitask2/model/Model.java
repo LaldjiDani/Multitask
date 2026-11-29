@@ -11,6 +11,7 @@ import java.util.Objects;
 import com.github.forax.zen.KeyboardEvent;
 
 import multitask2.controller.Input;
+import multitask2.model.games.Game;
 
 /**
  * Modèle central de la partie : conserve les mini-jeux, les active à leur
@@ -89,11 +90,15 @@ public final class Model {
     	  if (input.isKeyJustPressed(KeyboardEvent.Key.ESCAPE)) {
     		  state = GameState.MENU;
     	  }
-    	  yield true;
+    	  
+    	  if (input.isKeyJustPressed(KeyboardEvent.Key.R)) {
+    	      resetGame();
+    	      state = GameState.PLAY;
+    	  }
+          yield !input.isKeyJustPressed(KeyboardEvent.Key.Q);
       }
       case MENU -> {
     	  if (input.isKeyJustPressed(KeyboardEvent.Key.SPACE)) {
-    		  IO.println("Lancement du jeu ");
     		  resetGame();
     		  state = GameState.PLAY;
     	  }

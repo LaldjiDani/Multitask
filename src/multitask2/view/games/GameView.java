@@ -4,7 +4,7 @@ import java.awt.Graphics2D;
 import java.awt.Rectangle;
 import java.util.Objects;
 
-import multitask2.model.Game;
+import multitask2.model.games.Game;
 
 /**
  * Contrat des vues spécialisées qui dessinent le contenu d'un mini-jeu dans une

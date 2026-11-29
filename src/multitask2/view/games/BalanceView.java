@@ -67,7 +67,7 @@ public final class BalanceView implements GameView {
     
     if (balance.isFalling()) {
         var v = balance.fallCompletion();
-        ballY += (int) (v * (area.height / 3.0));
+        ballY += (int) (v * (area.height / 6.0));
     }
 
     graphics.setColor(Color.WHITE);

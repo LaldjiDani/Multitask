@@ -3,7 +3,6 @@ package multitask2.model.games;
 import com.github.forax.zen.KeyboardEvent.Key;
 
 import multitask2.controller.Input;
-import multitask2.model.Game;
 
 /**
  * Mini-jeu d'équilibre : le joueur incline une planche et doit empêcher une
@@ -29,7 +28,7 @@ public final class Balance implements Game {
     /** Coefficient de réduction de la vitesse appliqué à chaque mise à jour. */
     private static final double FRICTION = 0.995;
     /** Duree de la chute en seconds */
-    private static final double FALL_DURATION = 4.0;
+    private static final double FALL_DURATION = 0.6;
 
     /** Position longitudinale de la bille sur la piste, centrée en zéro. */
     private double position;

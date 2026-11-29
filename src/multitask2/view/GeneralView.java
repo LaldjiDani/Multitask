@@ -108,6 +108,9 @@ public final class GeneralView implements View {
 
     graphics.setFont(graphics.getFont().deriveFont(Font.PLAIN, 18f));
     centerText(graphics, "Appuyez sur ECHAP pour revenir au menu", new Rectangle(0, 0, width, height + 80));
+    centerText(graphics, "Appuyez sur R pour rejouer", new Rectangle(0, 0, width , height + 120));
+    centerText(graphics, "Appuyez sur Q pour quitter", new Rectangle(0, 0, width , height + 160));
+
   }
 
   /**

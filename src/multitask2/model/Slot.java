@@ -1,5 +1,7 @@
 package multitask2.model;
 
+import multitask2.model.games.Game;
+
 /**
  * Emplacement du modèle associant un mini-jeu à son instant d'activation et à
  * son état actif.

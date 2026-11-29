@@ -1,7 +1,6 @@
 package multitask2.model.games;
 
 import multitask2.controller.Input;
-import multitask2.model.Game;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -66,7 +65,6 @@ public final class Avoid implements Game {
    * rebours.
    */
   public Avoid() {
-    row = ROWS / 2;
     missiles = new ArrayList<>();
     spawnTimer = 1;
     random = new Random();
@@ -80,7 +78,7 @@ public final class Avoid implements Game {
   }
 
 
-  /**
+  /*
    * Traite les changements de rangée, fait apparaître et avance les missiles,
    * puis vérifie si l'un d'eux a atteint le joueur.
    *
