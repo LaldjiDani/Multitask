@@ -1,4 +1,4 @@
-package multitask2.view.screen;
+package multitask2.view.screens;
 
 import java.awt.Graphics2D;
 import java.awt.Rectangle;

@@ -1,4 +1,4 @@
-package multitask2.view.screen;
+package multitask2.view.screens;
 
 import java.awt.BasicStroke;
 import java.awt.Color;
@@ -11,6 +11,13 @@ import multitask2.model.Model;
 import multitask2.model.Slot;
 import multitask2.view.Viewers;
 
+/**
+ * Vue responsable de l'affichage de l'écran de jeu actif.
+ * <p>
+ * Elle affiche le temps écoulé en haut de l'écran ainsi que la grille des
+ * emplacements ({@link Slot}) contenant les différents mini-jeux actifs ou en
+ * attente d'activation.
+ */
 public class PlayView implements ScreenView {
 
     /** Hauteur réservée à la zone supérieure de l'interface, en pixels. */
@@ -23,10 +30,26 @@ public class PlayView implements ScreenView {
     /** Registre des vues spécialisées des mini-jeux. */
     private final Viewers viewers;
 
+    /**
+     * Crée une nouvelle vue pour l'écran de jeu actif.
+     *
+     * @param viewers le registre associant chaque mini-jeu à sa vue dédiée
+     * @throws NullPointerException si {@code viewers} est {@code null}
+     */
     public PlayView(Viewers viewers) {
         this.viewers = Objects.requireNonNull(viewers);
     }
 
+    /**
+     * Dessine l'interface de jeu complète : le temps écoulé et la grille des
+     * mini-jeux.
+     *
+     * @param graphics surface graphique de l'image en cours
+     * @param model    modèle fournissant le temps écoulé et la liste des slots
+     * @param width    largeur de la zone d'affichage en pixels
+     * @param height   hauteur de la zone d'affichage en pixels
+     * @throws NullPointerException si {@code graphics} ou {@code model} est {@code null}
+     */
     @Override
     public void render(Graphics2D graphics, Model model, int width, int height) {
         Objects.requireNonNull(graphics);
