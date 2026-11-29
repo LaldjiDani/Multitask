@@ -80,50 +80,51 @@ public final class Model {
    * @throws NullPointerException     si {@code input} est {@code null}
    */
   public boolean update(double dt, Input input) {
-    if (dt < 0) {
-      throw new IllegalArgumentException("Time difference cannot be negative.");
+      if (dt < 0) {
+        throw new IllegalArgumentException("Time difference cannot be negative.");
+      }
+      Objects.requireNonNull(input);
+
+      return switch (state) {
+        case MENU -> updateMenu(input);
+        case PLAY -> updatePlay(dt, input);
+        case GAME_OVER -> updateGameOver(input);
+      };
     }
-    Objects.requireNonNull(input);
 
-    return switch (state) {
-      case GAME_OVER -> {
-    	  if (input.isKeyJustPressed(KeyboardEvent.Key.ESCAPE)) {
-    		  state = GameState.MENU;
-    	  }
-    	  
-    	  if (input.isKeyJustPressed(KeyboardEvent.Key.R)) {
-    	      resetGame();
-    	      state = GameState.PLAY;
-    	  }
-          yield !input.isKeyJustPressed(KeyboardEvent.Key.Q);
+    private boolean updateMenu(Input input) {
+      if (input.isKeyJustPressed(KeyboardEvent.Key.SPACE)) {
+        resetGame();
+        state = GameState.PLAY;
       }
-      case MENU -> {
-    	  if (input.isKeyJustPressed(KeyboardEvent.Key.SPACE)) {
-    		  resetGame();
-    		  state = GameState.PLAY;
-    	  }
-    	  yield !input.isKeyJustPressed(KeyboardEvent.Key.Q);
-      }
-      case PLAY -> {
-        elapsedTime += dt;
-	    var difficulty = elapsedTime / 5;
+      return !input.isKeyJustPressed(KeyboardEvent.Key.Q);
+    }
 
-	    for (var slot : slots) {
-	      if (!slot.active() && elapsedTime >= slot.activationTime()) {
-	        slot.start();
-	      }
-	      if (slot.active()) {
-	        if (!slot.game().update(dt, input, difficulty)) {
-	        	state = GameState.GAME_OVER;
-	        	yield true;
-	        }
-	      }
-	    }
-	    yield true;
-	    
+    private boolean updateGameOver(Input input) {
+      if (input.isKeyJustPressed(KeyboardEvent.Key.ESCAPE)) {
+        state = GameState.MENU;
+      } else if (input.isKeyJustPressed(KeyboardEvent.Key.R)) {
+        resetGame();
+        state = GameState.PLAY;
       }
-    };
-  }
+      return !input.isKeyJustPressed(KeyboardEvent.Key.Q);
+    }
+
+    private boolean updatePlay(double dt, Input input) {
+      elapsedTime += dt;
+      var difficulty = elapsedTime / 5;
+
+      for (var slot : slots) {
+        if (!slot.active() && elapsedTime >= slot.activationTime()) {
+          slot.start();
+        }
+        if (slot.active() && !slot.game().update(dt, input, difficulty)) {
+          state = GameState.GAME_OVER;
+          return true;
+        }
+      }
+      return true;
+    }
 
   /**
    * Retourne la liste des emplacements de mini-jeux dans l'ordre de leur
